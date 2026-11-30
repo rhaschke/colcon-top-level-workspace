@@ -61,7 +61,9 @@ class TopLevelWorkspaceArgumentDecorator(ActionCollectorDecorator):
 
         for arg in self.ROOT_FOLDER_ARGS:
             if arg in args:
-                add_type_resolver(kwargs, resolve_path)
+                if "default" in kwargs:  # modify default argument value
+                    kwargs["default"] = resolve_path(kwargs["default"])
+                add_type_resolver(kwargs, resolve_path)  # allow adaption of passed argument
 
         for arg in ["--base-paths"]:
             if arg in args:
